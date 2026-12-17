@@ -1,0 +1,51 @@
+import tkinter as tk
+from tkinter import messagebox
+
+class Vendedor:
+    def __init__(self, nombre, apellidos):
+        self.nombre = nombre
+        self.apellidos = apellidos
+        self.edad = 0
+
+    def verificar_edad(self, edad):
+        if edad < 18:
+            raise ValueError("El vendedor debe ser mayor de 18 años.")
+        if edad < 0 or edad > 120:
+            raise ValueError("La edad no puede ser negativa ni mayor a 120.")
+        self.edad = edad
+
+class VentanaVendedor:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Ejercicio 6.5 - Registro Vendedor")
+        self.root.geometry("350x250")
+
+        tk.Label(root, text="Nombre del vendedor:").pack(pady=5)
+        self.entry_nombre = tk.Entry(root)
+        self.entry_nombre.pack()
+
+        tk.Label(root, text="Apellidos del vendedor:").pack(pady=5)
+        self.entry_apellidos = tk.Entry(root)
+        self.entry_apellidos.pack()
+
+        tk.Label(root, text="Edad:").pack(pady=5)
+        self.entry_edad = tk.Entry(root)
+        self.entry_edad.pack()
+
+        tk.Button(root, text="Validar y Guardar", command=self.guardar_vendedor).pack(pady=15)
+
+    def guardar_vendedor(self):
+        nombre = self.entry_nombre.get()
+        apellidos = self.entry_apellidos.get()
+        try:
+            edad = int(self.entry_edad.get())
+            vendedor = Vendedor(nombre, apellidos)
+            vendedor.verificar_edad(edad)
+            messagebox.showinfo("Éxito", f"Vendedor registrado:\n{vendedor.nombre} {vendedor.apellidos} ({vendedor.edad} años)")
+        except ValueError as e:
+            messagebox.showerror("Error de Validación", str(e))
+
+if __name__ == "__main__":
+    ventana = tk.Tk()
+    app = VentanaVendedor(ventana)
+    ventana.mainloop()

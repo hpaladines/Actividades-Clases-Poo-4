@@ -1,0 +1,59 @@
+import tkinter as tk
+from tkinter import messagebox
+
+class VentanaExcepciones:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Ejercicio 6.4 - Excepciones")
+        self.root.geometry("400x320")
+
+        tk.Label(root, text="Numerador:").pack(pady=5)
+        self.entry_num = tk.Entry(root)
+        self.entry_num.pack()
+
+        tk.Label(root, text="Denominador:").pack(pady=5)
+        self.entry_den = tk.Entry(root)
+        self.entry_den.pack()
+
+        tk.Button(root, text="Dividir (try/except)", command=self.ejecutar_division).pack(pady=10)
+
+        tk.Label(root, text="Texto corto (ej: Hola):").pack(pady=5)
+        self.entry_texto = tk.Entry(root)
+        self.entry_texto.pack()
+
+        tk.Label(root, text="Índice a buscar:").pack(pady=5)
+        self.entry_indice = tk.Entry(root)
+        self.entry_indice.pack()
+
+        tk.Button(root, text="Buscar Carácter", command=self.buscar_caracter).pack(pady=10)
+
+    def ejecutar_division(self):
+        try:
+            num = float(self.entry_num.get())
+            den = float(self.entry_den.get())
+            resultado = num / den
+            messagebox.showinfo("Resultado", f"El resultado es: {resultado}")
+        except ZeroDivisionError:
+            messagebox.showerror("Error", "División por cero no permitida.")
+        except ValueError:
+            messagebox.showerror("Error", "Por favor ingresa solo números.")
+        finally:
+            print("Bloque finally ejecutado en división.")
+
+    def buscar_caracter(self):
+        try:
+            texto = self.entry_texto.get()
+            indice = int(self.entry_indice.get())
+            letra = texto[indice]
+            messagebox.showinfo("Resultado", f"El carácter en la posición {indice} es: {letra}")
+        except IndexError:
+            messagebox.showerror("Error", "El índice está fuera de rango.")
+        except ValueError:
+            messagebox.showerror("Error", "El índice debe ser un número entero.")
+        finally:
+            print("Bloque finally ejecutado en búsqueda.")
+
+if __name__ == "__main__":
+    ventana = tk.Tk()
+    app = VentanaExcepciones(ventana)
+    ventana.mainloop()
